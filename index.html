@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedAnki · Flashcard studio</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#aa324e"/><path d="M6 18h7l3-9 4 18 3-9h7" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>MedAnki</strong><button id="help">Import guide ↗</button></nav></header>
+<main>
+<section class="intro">
+<div><small>FLASHCARD STUDIO</small><h1>Notes to flashcards</h1><p>Turn lecture notes into editable cards for Anki.</p></div>
+<svg viewBox="0 0 250 115" width="234" aria-hidden="true">
+<g stroke="#ab3753" stroke-width="1.8" stroke-linejoin="round">
+<rect x="95" y="12" width="119" height="83" rx="10" transform="rotate(10 154 54)" fill="#e9a6ac"/>
+<rect x="75" y="18" width="119" height="83" rx="10" transform="rotate(-6 134 59)" fill="#fffaf4"/>
+<path d="M4 61H88l9-12 9 23 12-40 12 53 11-26h22q6 0 9-6t9 0l4 6h57" fill="none" stroke-width="2.5"/>
+<path d="M50 23l10 8M70 7l2 14M38 41l14 2" /></g></svg>
+</section>
+<div class="workspace">
+<section class="panel notes">
+<div class="bar"><h2>Lecture notes</h2><button id="sample">Load example</button></div>
+<label class="upload">↑ &nbsp; Import .txt or .md<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+<textarea id="source" aria-label="Lecture notes" dir="auto" spellcheck="false" placeholder="Paste one fact per line…"></textarea>
+<div class="row"><span id="count"></span><button id="clear">Clear</button></div>
+<p class="hint">Use <b>Term: definition</b> or <b>Question → answer</b> on each line. <button id="formats">More formats</button></p>
+<button class="primary" id="generate">Generate cards &nbsp; →</button>
+</section>
+<section class="panel output">
+<div class="bar"><h2>Card preview <span id="total"></span></h2><button id="add">＋ Add card</button></div>
+<div id="status" role="status"></div>
+<div id="list"></div>
+<div class="actions"><button id="study">▷ &nbsp; Study</button><button class="primary" id="download">↓ &nbsp; Export for Anki</button></div>
+</section></div>
+<footer>Processed on this device · Export before closing this tab. Review each card against your course materials.</footer>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="Close">✕</button></form><div id="instructions">
+<h2>From notes to Anki</h2><p>Paste plain text or import a UTF-8 text or Markdown file. Start with one pair per line.</p>
+<pre>Term: definition
+Question → answer
+Term — definition
+Q: Question
+A: Answer</pre>
+<p>Tabs, spaced hyphens and simple English “X is Y” or “X are Y” statements also work. Split paragraphs into facts first. The parser uses rules and cannot verify medical accuracy.</p>
+<p>Generate cards, edit both sides and export. In Anki Desktop choose <b>File → Import</b>, select the downloaded text file and choose your deck. Use <b>Basic</b> with tab separation and HTML off. Map column 1 to Front and 2 to Back. Check duplicate settings before importing.</p>
+<p>Avoid identifiable patient information. Closing this page discards your edits.</p></div>
+<div id="session" hidden><small id="position"></small><p id="face"></p><h2 id="question" dir="auto"></h2><button id="flip" class="primary">Flip card</button><div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+</dialog>
+<template id="card"><article><div class="number"></div><div class="fields"><label>FRONT<textarea rows="1" dir="auto"></textarea></label><label>BACK<textarea rows="1" dir="auto"></textarea></label></div><button title="Remove card">✕</button></article></template>
+<script src="engine.js"></script><script src="app.js"></script>
+</html>
